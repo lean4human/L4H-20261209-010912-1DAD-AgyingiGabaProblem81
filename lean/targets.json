@@ -24,6 +24,30 @@
           "value": "本题确定 Smyth 完备性的失败能否总由从特化序最小元出发的非扩张迭代见证，且迭代轨道的上确界仍会被映射改变。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+        "correspondence": {
+          "conclusion": "The same nonexpansive map has a non-order-Cauchy orbit from the least element and a supremum s of that orbit with T(s) ≠ s.",
+          "correspondence": "The finite real directed distance and the zero-distance order encode the source's T₀ convention. Arbitrary families of center-and-radius triples can be replaced by their ranges. Lean's iterate and IsLUB form the finite orbit and its order supremum. Lemma 6.3 and nonexpansiveness imply that an order-Cauchy orbit has a fixed supremum, so keeping both clauses retains the strength of the explicitly requested nonfixed supremum.",
+          "definitions": "Section 2 specifies a finite nonnegative directed distance, its zero-distance specialization order, the two-radius definition of q-hyperconvexity, nonexpansiveness, and the equivalent sequential definition of Smyth completeness. Definition 6.1 and Lemma 6.3 give the reverse-tail criterion for increasing sequences.",
+          "hypotheses": "The entire q-hyperconvex T₀ quasi-metric space is bounded and fails Smyth completeness. Corollary 3.5 supplies the least element and the supremum. The nonexpansive self-map is quantified separately for each such space.",
+          "reviewer": "site-review-xfQ9Tyi37kOYNeOFUj0ICgkwhX0JrJ6vmnG1C9IySv8",
+          "scope": "Problem 8.1 quantifies over every qualifying space. Example 6.4 exhibits one such space, Theorem 6.5 treats arbitrary increasing sequences, and Problem 8.2 asks which ordinals can be realized as first fixed stages by examples.",
+          "source_statement": "Collins Amburo Agyingi and Yaé Ulrich Gaba, arXiv:2611.32417v2, §8, Problem 8.1, printed p. 17. The exact question is at https://arxiv.org/html/2611.32417v2#S8.Thmtheorem1. The v1 question has the same wording."
+        },
+        "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+        "domains": "X ranges over Type u with its zero-distance partial order. Distances and both radii use ℝ with explicit nonnegativity, and finite iterates use ℕ.",
+        "evidence": {
+          "audit_sha256": "c25d4a19caa1ee07b8d4251d07abc09de31ef4d31a912654253a47684083ff8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "54301495f2e639cb6e458d20f5682649d0a3816fe2f0565d7a623ae4c92b3eb3"
+        },
+        "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+        "preparer": "site-publication-486f90aee600913fa2c3ad2b7135c4c95eb6c218",
+        "reviewer": "site-review-xfQ9Tyi37kOYNeOFUj0ICgkwhX0JrJ6vmnG1C9IySv8",
+        "source_sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2",
+        "target_digest": "a7d78728567ac8f87641e31546e8eef3a866372e7bb5f2f68001d362525ca581"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "486f90aee600913fa2c3ad2b7135c4c95eb6c218",
         "sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a7d78728567ac8f87641e31546e8eef3a866372e7bb5f2f68001d362525ca581"
     }
   }
