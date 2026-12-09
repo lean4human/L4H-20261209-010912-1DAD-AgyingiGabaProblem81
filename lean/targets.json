@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010912-1DAD-AgyingiGabaProblem81",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(X,d)$ be any bounded $q$-hyperconvex $T_0$ quasi-metric space that fails Smyth completeness. Use the specialization order $x\\le_d y$ if and only if $d(x,y)=0$, and let $\\bot$ be its least element. Does there exist a nonexpansive self-map $T:X\\to X$ for which the orbit $(T^n\\bot)_{n\\ge0}$ is not order-Cauchy and its supremum $s=\\bigvee_{n\\ge0}T^n\\bot$ satisfies $T(s)\\ne s$?",
+          "title": "Agyingi–Gaba Problem 8.1 on least-element orbits and Smyth completeness",
+          "value": "A resolution would determine whether failure of Smyth completeness can always be witnessed by nonexpansive iteration from the canonical least element with a nonfixed supremum."
+        },
+        "zh": {
+          "statement": "设 $(X,d)$ 是任意一个有界且不具 Smyth 完备性的 $q$-超凸 $T_0$ 拟度量空间。以 $x\\le_d y$ 当且仅当 $d(x,y)=0$ 定义特化序，记其最小元为 $\\bot$。是否存在非扩张自映射 $T:X\\to X$，使轨道 $(T^n\\bot)_{n\\ge0}$ 不是 order-Cauchy，并且轨道的上确界 $s=\\bigvee_{n\\ge0}T^n\\bot$ 满足 $T(s)\\ne s$？",
+          "title": "Agyingi–Gaba 第 8.1 题（最小元轨道与 Smyth 完备性）",
+          "value": "本题确定 Smyth 完备性的失败能否总由从特化序最小元出发的非扩张迭代见证，且迭代轨道的上确界仍会被映射改变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "Section 8, Problem 8.1, p. 17.",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba give an example with both orbit properties in Example 6.4. The proof of Theorem 6.5 detects failed Smyth completeness on an arbitrary increasing sequence via a nonexpansive self-map. Problem 8.1 asks whether a least-element orbit with the stated properties exists in each space failing Smyth completeness.",
+        "revision": "486f90aee600913fa2c3ad2b7135c4c95eb6c218",
+        "sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2"
+      },
+      "state": "preparing",
+      "target_digest": "a7d78728567ac8f87641e31546e8eef3a866372e7bb5f2f68001d362525ca581"
+    }
+  }
 }
