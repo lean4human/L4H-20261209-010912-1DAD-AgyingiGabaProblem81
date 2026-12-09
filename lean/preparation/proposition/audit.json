@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+      "clause": "directed-space",
+      "conclusion": "The encoded ordered distance has the quasi-metric and T₀ properties of §2.",
+      "definitions": "The order is exactly the zero-distance relation. Reflexivity gives a zero diagonal and antisymmetry gives T₀. In the other direction the paper's triangle inequality and T₀ yield the partial order.",
+      "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+      "hypotheses": "The real-valued distance is nonnegative, finite and need not be symmetric.",
+      "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+      "quantifiers": "The distance is defined for every ordered pair, and the triangle inequality holds for every triple.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+      "clause": "arbitrary-ball-families",
+      "conclusion": "One point satisfies both inequalities for every triple, including when multiple triples share a center.",
+      "definitions": "The triple records its center, forward radius and reverse radius.",
+      "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+      "hypotheses": "For each ordered pair of triples, the directed distance uses the forward radius of the first and the reverse radius of the second.",
+      "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+      "quantifiers": "Every indexed family gives the set of its triples, and every triple set gives the family indexed by its members.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+      "clause": "bounded-nonsmyth-complete",
+      "conclusion": "Each eligible space must admit the orbit witness.",
+      "definitions": "LeftKCauchy uses the forward distance for m ≥ n in a common tail. SymmConverges bounds both distances to the same limit, equivalent to convergence for their maximum.",
+      "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+      "hypotheses": "The whole space is bounded, and its Smyth completeness is negated. The sequential version agrees with the net formulation by §2 and [27, Proposition 1].",
+      "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+      "quantifiers": "The implication applies to each such space. Boundedness has one real distance bound, and Smyth completeness quantifies over every left K-Cauchy sequence.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+      "clause": "least-element-orbit",
+      "conclusion": "The witness's starting point and its order supremum are the ones in Problem 8.1.",
+      "definitions": "The least element is below every point. Function.iterate includes the identity at zero. IsLUB takes the supremum in the same specialization order.",
+      "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+      "hypotheses": "Nonexpansiveness means d(Tx,Ty) ≤ d(x,y) for every ordered pair. The least point and nonexpansiveness make the orbit increasing.",
+      "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+      "quantifiers": "The witness consists of a least element, one self-map and the supremum of its entire finite orbit.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+      "clause": "nonfixed-orbit-supremum",
+      "conclusion": "A nonfixed supremum implies the other required property, so the conjunction preserves the nonfixed-supremum question in the paper.",
+      "definitions": "OrderCauchy uses d(x_m,x_n) < ε uniformly for m ≥ n in a common tail. This is equivalent to the vanishing tail suprema in Definition 6.1.",
+      "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+      "hypotheses": "Under the orbit hypotheses, order-Cauchyness would imply symmetric convergence to s by Lemma 6.3. Nonexpansiveness in the symmetric metric then forces T(s)=s.",
+      "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+      "quantifiers": "Both properties refer to the same self-map and the same least-element orbit.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "54301495f2e639cb6e458d20f5682649d0a3816fe2f0565d7a623ae4c92b3eb3",
+  "repository": "lean4human/L4H-20261209-010912-1DAD-AgyingiGabaProblem81",
+  "reviewer_operation": "site-review-xfQ9Tyi37kOYNeOFUj0ICgkwhX0JrJ6vmnG1C9IySv8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the versioned v1 and v2 HTML at Problem 8.1, the printed v2 location and definitions, the bilingual publication content, the immutable repository manuscript, and the exact frozen Target.lean. The target captures the outer universal space scope and all the existential orbit data at the original quantifiers. An order-Cauchy orbit would converge to its supremum in the symmetrized metric by Lemma 6.3, and its shifted orbit has the same limit, so the two required orbit properties together amount to the explicitly requested nonfixed supremum. Example 6.4 and Theorem 6.5 provide partial information for the question.",
+  "source_digest": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2",
+  "target_id": "proposition"
+}

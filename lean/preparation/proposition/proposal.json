@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The quasi-metric takes finite nonnegative real values.",
+      "id": "directed-space",
+      "lean_fragment": "  d : X → X → ℝ\n  nonneg : ∀ x y, 0 ≤ d x y\n  triangle : ∀ x y z, d x z ≤ d x y + d y z\n  zero_iff : ∀ x y, d x y = 0 ↔ x ≤ y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every family of centers $x_i$ and nonnegative radii $r_i,s_i$ satisfying $d(x_i,x_j)\\le r_i+s_j$, $q$-hyperconvexity gives a point $z$ with $d(x_i,z)\\le r_i$ and $d(z,x_i)\\le s_i$ for every $i$.",
+      "id": "arbitrary-ball-families",
+      "lean_fragment": "  hyperconvex : ∀ (S : Set (X × ℝ × ℝ)),\n    (∀ p ∈ S, 0 ≤ p.2.1 ∧ 0 ≤ p.2.2) →\n    (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n    ∃ z, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(X,d)$ be any bounded $q$-hyperconvex $T_0$ quasi-metric space that fails Smyth completeness.",
+      "id": "bounded-nonsmyth-complete",
+      "lean_fragment": "  ∀ {X : Type u} [PartialOrder X] (Q : AgyingiGabaProblem81.Space X),\n    Q.Bounded → ¬ Q.SmythComplete →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the specialization order $x\\le_d y$ if and only if $d(x,y)=0$, and let $\\bot$ be its least element.",
+      "id": "least-element-orbit",
+      "lean_fragment": "      ∃ (b : X) (T : X → X) (s : X),\n        (∀ x, b ≤ x) ∧ Q.Nonexpansive T ∧\n        IsLUB (range fun n : ℕ => T^[n] b) s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a nonexpansive self-map $T:X\\to X$ for which the orbit $(T^n\\bot)_{n\\ge0}$ is not order-Cauchy and its supremum $s=\\bigvee_{n\\ge0}T^n\\bot$ satisfies $T(s)\\ne s$?",
+      "id": "nonfixed-orbit-supremum",
+      "lean_fragment": "        ¬ Q.OrderCauchy (fun n : ℕ => T^[n] b) ∧ T s ≠ s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-486f90aee600913fa2c3ad2b7135c4c95eb6c218",
+  "reading": {
+    "en": {
+      "contribution": "The target asks if every bounded q-hyperconvex T₀ quasi-metric space failing Smyth completeness admits such a witness from its least point.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.1 in the 24 November 2026 preprint and retained it in the 30 November 2026 revision. They exhibit one positive instance in Example 6.4 and give the arbitrary-sequence diagnostic in Theorem 6.5.",
+      "motivation": "The paper detects failure of Smyth completeness using arbitrary increasing sequences and exhibits one least-element orbit with a nonfixed supremum.",
+      "statement": "Let $(X,d)$ be any bounded $q$-hyperconvex $T_0$ quasi-metric space that fails Smyth completeness. Use the specialization order $x\\le_d y$ if and only if $d(x,y)=0$, and let $\\bot$ be its least element. Does there exist a nonexpansive self-map $T:X\\to X$ for which the orbit $(T^n\\bot)_{n\\ge0}$ is not order-Cauchy and its supremum $s=\\bigvee_{n\\ge0}T^n\\bot$ satisfies $T(s)\\ne s$?",
+      "title": "Agyingi–Gaba Problem 8.1 on least-element orbits and Smyth completeness"
+    },
+    "zh": {
+      "contribution": "本题问每个不具 Smyth 完备性的有界 q-超凸 T₀ 拟度量空间能否从其最小元给出同样的见证。",
+      "credit": "Collins Amburo Agyingi 和 Yaé Ulrich Gaba 于 2026 年 11 月 24 日的预印本中提出第 8.1 题，并在 11 月 30 日修订版保留此问。例 6.4 给出一个正向实例，定理 6.5 给出任意递增序列的检测方法。",
+      "motivation": "原论文用递增序列检测 Smyth 完备性的失败，并给出一个从最小元出发、上确界不是固定点的轨道。",
+      "statement": "设 $(X,d)$ 是任意一个有界且不具 Smyth 完备性的 $q$-超凸 $T_0$ 拟度量空间。以 $x\\le_d y$ 当且仅当 $d(x,y)=0$ 定义特化序，记其最小元为 $\\bot$。是否存在非扩张自映射 $T:X\\to X$，使轨道 $(T^n\\bot)_{n\\ge0}$ 不是 order-Cauchy，并且轨道的上确界 $s=\\bigvee_{n\\ge0}T^n\\bot$ 满足 $T(s)\\ne s$？",
+      "title": "Agyingi–Gaba 第 8.1 题（最小元轨道与 Smyth 完备性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010912-1DAD-AgyingiGabaProblem81",
+  "review_scope": {
+    "boundary_cases": "The empty ball family requires X to be inhabited. The orbit includes its zeroth term, the least element. A constant or eventually constant orbit has a fixed supremum and cannot meet the conclusion.",
+    "correspondence": {
+      "conclusion": "The same nonexpansive map has a non-order-Cauchy orbit from the least element and a supremum s of that orbit with T(s) ≠ s.",
+      "correspondence": "The finite real directed distance and the zero-distance order encode the source's T₀ convention. Arbitrary families of center-and-radius triples can be replaced by their ranges. Lean's iterate and IsLUB form the finite orbit and its order supremum. Lemma 6.3 and nonexpansiveness imply that an order-Cauchy orbit has a fixed supremum, so keeping both clauses retains the strength of the explicitly requested nonfixed supremum.",
+      "definitions": "Section 2 specifies a finite nonnegative directed distance, its zero-distance specialization order, the two-radius definition of q-hyperconvexity, nonexpansiveness, and the equivalent sequential definition of Smyth completeness. Definition 6.1 and Lemma 6.3 give the reverse-tail criterion for increasing sequences.",
+      "hypotheses": "The entire q-hyperconvex T₀ quasi-metric space is bounded and fails Smyth completeness. Corollary 3.5 supplies the least element and the supremum. The nonexpansive self-map is quantified separately for each such space.",
+      "reviewer": "site-review-xfQ9Tyi37kOYNeOFUj0ICgkwhX0JrJ6vmnG1C9IySv8",
+      "scope": "Problem 8.1 quantifies over every qualifying space. Example 6.4 exhibits one such space, Theorem 6.5 treats arbitrary increasing sequences, and Problem 8.2 asks which ordinals can be realized as first fixed stages by examples.",
+      "source_statement": "Collins Amburo Agyingi and Yaé Ulrich Gaba, arXiv:2611.32417v2, §8, Problem 8.1, printed p. 17. The exact question is at https://arxiv.org/html/2611.32417v2#S8.Thmtheorem1. The v1 question has the same wording."
+    },
+    "dependencies": "Section 2, Lemma 2.1(a), Corollary 3.5, Definition 6.1 and Lemmas 6.2–6.3 justify the correspondence. The Lean target uses real order, Set.range, IsLUB and Function.iterate.",
+    "domains": "X ranges over Type u with its zero-distance partial order. Distances and both radii use ℝ with explicit nonnegativity, and finite iterates use ℕ.",
+    "nonvacuity": "Example 6.4 provides a bounded q-hyperconvex T₀ space with a non-order-Cauchy increasing orbit, which by Lemma 6.3 and the sequential Smyth criterion fails Smyth completeness.",
+    "preparer": "site-publication-486f90aee600913fa2c3ad2b7135c4c95eb6c218",
+    "reviewer": "site-review-xfQ9Tyi37kOYNeOFUj0ICgkwhX0JrJ6vmnG1C9IySv8",
+    "source_sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2",
+    "target_digest": "a7d78728567ac8f87641e31546e8eef3a866372e7bb5f2f68001d362525ca581"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "Section 8, Problem 8.1, p. 17.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba give an example with both orbit properties in Example 6.4. The proof of Theorem 6.5 detects failed Smyth completeness on an arbitrary increasing sequence via a nonexpansive self-map. Problem 8.1 asks whether a least-element orbit with the stated properties exists in each space failing Smyth completeness.",
+    "revision": "486f90aee600913fa2c3ad2b7135c4c95eb6c218",
+    "sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2"
+  },
+  "source_digest": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2",
+  "sources": {
+    "README.md": {
+      "sha256": "0093695837f1bf3e68606a2269ad54c250cb519bd37d015c253cfd16b4b9e7d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Logic.Function.Iterate\nimport Mathlib.Order.Bounds.Basic\n\nopen Set\n\nuniverse u\n\n/-- The partial order is the zero-distance relation. Its antisymmetry is the T₀ condition. -/\nstructure AgyingiGabaProblem81.Space (X : Type u) [PartialOrder X] where\n  d : X → X → ℝ\n  nonneg : ∀ x y, 0 ≤ d x y\n  triangle : ∀ x y z, d x z ≤ d x y + d y z\n  zero_iff : ∀ x y, d x y = 0 ↔ x ≤ y\n  hyperconvex : ∀ (S : Set (X × ℝ × ℝ)),\n    (∀ p ∈ S, 0 ≤ p.2.1 ∧ 0 ≤ p.2.2) →\n    (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n    ∃ z, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2\n\nvariable {X : Type u} [PartialOrder X] (Q : AgyingiGabaProblem81.Space X)\n\ndef AgyingiGabaProblem81.Space.Bounded : Prop :=\n  ∃ M : ℝ, ∀ x y, Q.d x y ≤ M\n\ndef AgyingiGabaProblem81.Space.LeftKCauchy (x : ℕ → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n ≥ N, ∀ m ≥ n, Q.d (x n) (x m) < ε\n\ndef AgyingiGabaProblem81.Space.SymmConverges (x : ℕ → X) (s : X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n ≥ N, Q.d (x n) s < ε ∧ Q.d s (x n) < ε\n\n/-- The sequential formulation given in the preliminaries. -/\ndef AgyingiGabaProblem81.Space.SmythComplete : Prop :=\n  ∀ x : ℕ → X, Q.LeftKCauchy x → ∃ s, Q.SymmConverges x s\n\ndef AgyingiGabaProblem81.Space.Nonexpansive (T : X → X) : Prop :=\n  ∀ x y, Q.d (T x) (T y) ≤ Q.d x y\n\n/-- The reverse tail-distance condition for an increasing sequence. -/\ndef AgyingiGabaProblem81.Space.OrderCauchy (x : ℕ → X) : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n ≥ N, ∀ m ≥ n, Q.d (x m) (x n) < ε\n\n/-- Agyingi and Gaba, arXiv:2611.32417v2, Problem 8.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ {X : Type u} [PartialOrder X] (Q : AgyingiGabaProblem81.Space X),\n    Q.Bounded → ¬ Q.SmythComplete →\n      ∃ (b : X) (T : X → X) (s : X),\n        (∀ x, b ≤ x) ∧ Q.Nonexpansive T ∧\n        IsLUB (range fun n : ℕ => T^[n] b) s ∧\n        ¬ Q.OrderCauchy (fun n : ℕ => T^[n] b) ∧ T s ≠ s\n",
+    "state": "preparing",
+    "target_digest": "a7d78728567ac8f87641e31546e8eef3a866372e7bb5f2f68001d362525ca581"
+  },
+  "target_id": "proposition"
+}
